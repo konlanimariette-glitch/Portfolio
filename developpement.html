@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Complet du Développement Web</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- VARIABLES DE DESIGN --- */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+            --header-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            --accent-color: #6366f1;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        /* --- STYLES GENERAUX --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* --- BOUTON RETOUR --- */
+        .btn-retour-container {
+            max-width: 1000px;
+            margin: 0 auto 25px auto;
+        }
+
+        .btn-retour {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 12px 24px;
+            border-radius: 30px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-retour:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            box-shadow: 0 10px 20px -10px rgba(99, 102, 241, 0.5);
+        }
+
+        /* --- HEADER --- */
+        .header {
+            background: var(--header-gradient);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* --- CONTENU --- */
+        .content {
+            padding: 45px;
+        }
+
+        .intro {
+            background: #f8fafc;
+            border-left: 5px solid var(--accent-color);
+            padding: 25px;
+            margin-bottom: 40px;
+            border-radius: 4px 16px 16px 4px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #334155;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        /* --- SECTIONS --- */
+        .section {
+            margin-bottom: 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #ffffff;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .section:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #cbd5e1;
+        }
+
+        .section-header {
+            background: #f8fafc;
+            color: #0f172a;
+            padding: 22px 30px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section-header .icon {
+            font-size: 1.5rem;
+        }
+
+        .section-body {
+            padding: 30px;
+        }
+
+        .section-body > p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+        }
+
+        /* --- LISTES DE TECHNOLOGIES --- */
+        .tech-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .tech-list li {
+            padding: 18px 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid #cbd5e1;
+            transition: all 0.25s ease;
+        }
+
+        .tech-list li:hover {
+            background: #f1f5f9;
+            border-left-color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        .tech-list li strong {
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .tech-list li span {
+            color: #475569;
+            font-size: 0.98rem;
+        }
+
+        /* --- SECTION EN EVIDENCE (PYTHON) --- */
+        .highlight-box {
+            background: var(--accent-gradient);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 24px;
+            margin: 45px 0;
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.3);
+        }
+
+        .highlight-box h3 {
+            font-size: 1.7rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .highlight-box > p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+
+        .python-reasons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .reason-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            color: white;
+            padding: 25px 20px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.2s ease;
+        }
+
+        .reason-card:hover {
+            transform: scale(1.03);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .reason-card .emoji {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .reason-card h4 {
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .reason-card p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.5;
+        }
+
+        /* --- SECTION YOUTUBE --- */
+        .youtube-section {
+            background: #ffffff;
+            color: var(--text-main);
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 45px;
+            border: 2px dashed #ef4444;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .youtube-section .yt-icon {
+            font-size: 3.5rem;
+            color: #ef4444;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .youtube-section h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .youtube-section p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .youtube-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #ef4444;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.4);
+        }
+
+        .youtube-btn:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(239, 68, 68, 0.5);
+        }
+
+        /* --- RESSOURCES --- */
+        .resources {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 40px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .resources h3 {
+            color: #0f172a;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .resource-link-box {
+            background: #ffffff;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #e2e8f0;
+            transition: border-color 0.2s ease;
+        }
+
+        .resource-link-box:hover {
+            border-color: var(--accent-color);
+        }
+
+        .resources a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .resources a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            text-align: center;
+            padding: 35px;
+            background: #f8fafc;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            body { padding: 20px 10px; }
+            .header { padding: 40px 20px; }
+            .header h1 { font-size: 2rem; }
+            .content { padding: 20px; }
+            .section-header { padding: 18px 20px; font-size: 1.2rem; }
+            .section-body { padding: 20px; }
+            .highlight-box { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="btn-retour-container">
+        <a href="index.html#projets" class="btn-retour">
+            <i class="fas fa-arrow-left"></i> Retour aux projets
+        </a>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Guide Complet du Développement Web</h1>
+            <p>De débutant à expert — Votre feuille de route interactive</p>
+        </div>
+
+        <div class="content">
+            <div class="intro">
+                <strong>Qu'est-ce que le développement web ?</strong><br>
+                Le développement web consiste à créer des sites et des applications pour internet. Son apprentissage se divise en deux grandes parties : le <strong>Front-end</strong> (l'interface visible) et le <strong>Back-end</strong> (la logique et les serveurs), complétés par l'intégration et la gestion des données. C'est le processus complet de création, de programmation et de maintenance de sites et d'applications web.
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <span class="icon">🎨</span>
+                    1. Les Fondations (Front-end)
+                </div>
+                <div class="section-body">
+                    <p>Le Front-end représente l'interface utilisateur — tout ce que l'utilisateur voit et avec quoi il interagit.</p>
+                    <ul class="tech-list">
+                        <li>
+                            <strong>HTML</strong>
+                            <span>Indispensable pour structurer le contenu d'une page web (textes, images, liens). C'est le squelette de votre site.</span>
+                        </li>
+                        <li>
+                            <strong>CSS</strong>
+                            <span>Utilisé pour la mise en page et le design (couleurs, polices, animations, responsive design pour mobile). C'est la peau et les vêtements.</span>
+                        </li>
+                        <li>
+                            <strong>JavaScript</strong>
+                            <span>Le langage de programmation qui rend les pages interactives et dynamiques. C'est le cerveau côté client.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <span class="icon">⚡</span>
+                    2. Les Outils Avancés et Frameworks
+                </div>
+                <div class="section-body">
+                    <p>Pour aller plus vite et créer des applications complexes, vous pouvez apprendre :</p>
+                    <ul class="tech-list">
+                        <li>
+                            <strong>Frameworks Front-end</strong>
+                            <span>React, Vue.js ou Angular — pour construire des interfaces utilisateur modernes et réactives.</span>
+                        </li>
+                        <li>
+                            <strong>Git & GitHub</strong>
+                            <span>Outils de versioning et de travail en équipe pour collaborer efficacement sur des projets.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <span class="icon">⚙️</span>
+                    3. La Logique et les Serveurs (Back-end)
+                </div>
+                <div class="section-body">
+                    <p>Le Back-end gère la logique, les serveurs et les données derrière le rideau.</p>
+                    <ul class="tech-list">
+                        <li>
+                            <strong>Bases de données</strong>
+                            <span>MySQL, PostgreSQL ou MongoDB — pour stocker les utilisateurs et le contenu de votre application.</span>
+                        </li>
+                        <li>
+                            <strong>Langages côté serveur</strong>
+                            <span>Node.js, PHP, Python ou Java — pour exécuter la logique métier sur le serveur.</span>
+                        </li>
+                        <li>
+                            <strong>API</strong>
+                            <span>La création d'API pour faire communiquer l'interface avec le serveur et échanger des données.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <span class="icon">🛠️</span>
+                    4. Les Outils Tout-en-un (CMS)
+                </div>
+                <div class="section-body">
+                    <p>Pour créer des sites rapidement sans (trop) coder, vous pouvez maîtriser :</p>
+                    <ul class="tech-list">
+                        <li>
+                            <strong>WordPress</strong>
+                            <span>Le CMS le plus populaire au monde, idéal pour blogs et sites vitrines.</span>
+                        </li>
+                        <li>
+                            <strong>Webflow</strong>
+                            <span>Plateforme no-code/low-code pour créer des sites professionnels visuellement.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>🐍 Pourquoi utiliser Python en Développement Web ?</h3>
+                <p>Python est un choix excellent pour le développement web, principalement pour le back-end grâce à ses nombreux avantages :</p>
+                <div class="python-reasons">
+                    <div class="reason-card">
+                        <span class="emoji">✨</span>
+                        <h4>Syntaxe claire</h4>
+                        <p>Son code ressemble à de l'anglais simple, ce qui le rend rapide à écrire et facile à relire.</p>
+                    </div>
+                    <div class="reason-card">
+                        <span class="emoji">📦</span>
+                        <h4>Écosystème riche</h4>
+                        <p>Des milliers de bibliothèques prêtes à l'emploi pour ne pas réinventer la roue.</p>
+                    </div>
+                    <div class="reason-card">
+                        <span class="emoji">📈</span>
+                        <h4>Évolutivité</h4>
+                        <p>Idéal aussi bien pour les petites applications que pour les plateformes géantes à fort trafic.</p>
+                    </div>
+                    <div class="reason-card">
+                        <span class="emoji">🤖</span>
+                        <h4>Data & IA</h4>
+                        <p>Si votre site doit intégrer de l'IA ou de l'analyse de données, Python est le choix incontournable.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="youtube-section">
+                <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+                <h3>📺 Cours Vidéo Complet — HTML & CSS</h3>
+                <p>Accédez à un tutoriel détaillé pour comprendre en profondeur les bases du développement web. Parfait pour les débutants comme pour les utilisateurs expérimentés !</p>
+                <a href="https://youtube.com/playlist?list=PLwLsbqvBlImHG5yeUCXJ1aqNMgUKi1NK3&si=Lc_RjNJxZlzBeyXz" target="_blank" class="youtube-btn">
+                    🎬 Voir la Playlist YouTube
+                </a>
+            </div>
+
+            <div class="resources">
+                <h3>📚 Ressources Complémentaires</h3>
+                <div class="resource-link-box">
+                    🔹 <a href="https://developer.mozilla.org/fr/" target="_blank">Programme MDN Web Docs</a> — Documentation officielle et cours interactifs structurés
+                </div>
+                <div class="resource-link-box">
+                    🔹 <a href="https://www.coursera.org/browse/computer-science/web-development" target="_blank">Cours de développement web sur Coursera</a> — Formations universitaires en ligne
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🚀 Bonne chance dans votre parcours de développeur web ! — Créé avec ❤️</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apprendre Python - Guide Complet Débutant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- VARIABLES DE DESIGN --- */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            --python-blue: #306998;
+            --python-yellow: #ffd43b;
+            --accent-gradient: linear-gradient(135deg, #306998 0%, #ffd43b 100%);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: rgba(255, 255, 255, 0.96);
+        }
+
+        /* --- STYLES GENERAUX --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- BOUTON RETOUR --- */
+        .btn-retour-container {
+            max-width: 1200px;
+            margin: 30px auto 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn-retour {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 12px 24px;
+            border-radius: 30px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-retour:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            box-shadow: 0 10px 20px -10px rgba(48, 105, 152, 0.5);
+        }
+
+        /* --- HEADER --- */
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 12px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #cbd5e1;
+        }
+
+        /* --- CONTAINER --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 40px 20px;
+        }
+
+        /* --- SECTIONS --- */
+        .section {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 45px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .section h2 {
+            color: #0f172a;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--python-yellow);
+            border-radius: 2px;
+        }
+
+        /* --- BLOC IMPORTANCE --- */
+        .importance {
+            background: linear-gradient(135deg, #1e3a5f 0%, #112233 100%);
+            border-left: 6px solid var(--python-blue);
+            color: white;
+            padding: 45px;
+            border-radius: 24px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .importance h2 {
+            color: var(--python-yellow);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- GRID & CARDS --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            border-color: #cbd5e1;
+        }
+
+        .card h4 {
+            color: var(--python-blue);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        /* --- BLOCS DE CODE (ÉPURÉS) --- */
+        .code-block {
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 10px;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.88rem;
+            border: 1px solid #334155;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .code-block .comment { color: #64748b; font-style: italic; }
+        .code-block .keyword { color: #f43f5e; font-weight: bold; }
+        .code-block .string { color: #34d399; }
+        .code-block .function { color: #38bdf8; }
+
+        /* --- STATS --- */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 25px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.2s ease;
+        }
+
+        .stat-item:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-item .number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--python-yellow);
+            line-height: 1.2;
+            margin-bottom: 5px;
+        }
+
+        .stat-item .label {
+            font-size: 0.95rem;
+            color: #94a3b8;
+        }
+
+        /* --- SECTION YOUTUBE TUTORIEL --- */
+        .video-section {
+            background: #ffffff;
+            color: var(--text-main);
+            padding: 45px 30px;
+            border-radius: 24px;
+            text-align: center;
+            margin-bottom: 40px;
+            border: 2px dashed #ef4444;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .video-section .yt-icon {
+            font-size: 3.5rem;
+            color: #ef4444;
+            margin-bottom: 10px;
+        }
+
+        .video-section h2 {
+            color: #0f172a;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .video-section h2::after { display: none; }
+
+        .video-section p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 25px auto;
+        }
+
+        .youtube-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #ef4444;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px -3px rgba(239, 68, 68, 0.4);
+        }
+
+        .youtube-link:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(239, 68, 68, 0.5);
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            border-top: 1px solid #334155;
+            margin-top: 40px;
+        }
+
+        .footer a {
+            color: var(--python-yellow);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.3rem; }
+            .section, .importance { padding: 30px 20px; border-radius: 16px; }
+            .grid { grid-template-columns: 1fr; }
+            .stat-item { padding: 15px; }
+        }
+
+        /* --- ANIMATION --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="btn-retour-container">
+        <a href="index.html#projets" class="btn-retour">
+            <i class="fas fa-arrow-left"></i> Retour aux projets
+        </a>
+    </div>
+
+    <header class="header">
+        <h1><i class="fab fa-python" style="color: var(--python-blue)"></i> Apprendre Python</h1>
+        <p>Le langage de programmation le plus accessible, puissant et polyvalent du marché.</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="importance">
+            <h2>🚀 Pourquoi Python est-il incontournable ?</h2>
+            <p style="font-size: 1.15rem; line-height: 1.7; opacity: 0.95;">
+                Python est aujourd'hui le <strong>langage de programmation le plus populaire au monde</strong>. 
+                Sa syntaxe proche de l'anglais courant en fait l'outil idéal pour débuter sans frustration, tout en restant 
+                le pilier central des technologies de pointe en entreprise.
+            </p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="number">#1</div>
+                    <div class="label">Langage le plus demandé<br>par les recruteurs</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">48%</div>
+                    <div class="label">Des développeurs mondiaux<br>l'utilisent au quotidien</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">∞</div>
+                    <div class="label">Domaines d'application<br>(Web, Data, IA, Automatisation)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">30+</div>
+                    <div class="label">Années de maturité<br>et d'évolution stable</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📚 Les compétences clés à acquérir</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <div>
+                        <h4><i class="fas fa-tools"></i> 1. Les Fondamentaux</h4>
+                        <p>Maîtrisez les variables, les types de données essentiels (chaînes, entiers, booléens) et la structure globale d'un script propre.</p>
+                    </div>
+                    <div class="code-block">
+<span class="comment"># Déclaration de variables</span>
+nom = <span class="string">"Alice"</span>
+age = <span class="string">25</span>
+est_etudiant = <span class="keyword">True</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h4><i class="fas fa-random"></i> 2. Les Structures de Contrôle</h4>
+                        <p>Gérez la logique décisionnelle avec les conditions (if/else) et automatisez les processus répétitifs grâce aux boucles.</p>
+                    </div>
+                    <div class="code-block">
+<span class="keyword">if</span> age >= <span class="string">18</span>:
+    <span class="function">print</span>(<span class="string">"Majeur"</span>)
+<span class="keyword">else</span>:
+    <span class="function">print</span>(<span class="string">"Mineur"</span>)
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h4><i class="fas fa-bolt"></i> 3. Les Fonctions</h4>
+                        <p>Découpez votre programme en blocs de code autonomes et réutilisables pour éviter la duplication.</p>
+                    </div>
+                    <div class="code-block">
+<span class="keyword">def</span> <span class="function">calculer_aire</span>(longueur, largeur):
+    <span class="keyword">return</span> longueur * largeur
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h4><i class="fas fa-box-open"></i> 4. Les Modules & Librairies</h4>
+                        <p>Apprenez à enrichir votre code en important des fonctionnalités natives ou tierces issues de l'écosystème Python.</p>
+                    </div>
+                    <div class="code-block">
+<span class="keyword">import</span> random
+nombre = random.<span class="function">randint</span>(<span class="string">1</span>, <span class="string">100</span>)
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h4><i class="fas fa-folder-open"></i> 5. Gestion des Fichiers</h4>
+                        <p>Connectez vos scripts au monde réel en ouvrant, lisant et modifiant des fichiers externes (Texte, CSV, JSON).</p>
+                    </div>
+                    <div class="code-block">
+<span class="keyword">with</span> <span class="function">open</span>(<span class="string">"data.txt"</span>, <span class="string">"r"</span>) <span class="keyword">as</span> f:
+    contenu = f.<span class="function">read</span>()
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h4><i class="fas fa-shield-alt"></i> 6. Gestion des Erreurs</h4>
+                        <p>Sécurisez vos programmes avec les blocs try/except pour intercepter les anomalies logiques avant qu'elles ne fassent planter l'application.</p>
+                    </div>
+                    <div class="code-block">
+<span class="keyword">try</span>:
+    resultat = <span class="string">10</span> / <span class="string">0</span>
+<span class="keyword">except</span> ZeroDivisionError:
+    <span class="function">print</span>(<span class="string">"Division impossible !"</span>)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Domaines d'application professionnels</h2>
+            <p style="color: var(--text-muted); margin-bottom: 25px; font-size: 1.05rem;">
+                Python surpasse le cadre académique : c'est un couteau suisse technologique utilisé au plus haut niveau industriel.
+            </p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h4><i class="fas fa-globe" style="color:#2563eb"></i> Développement Web</h4>
+                    <p>Conception de serveurs et d'APIs ultra-rapides via les architectures solides de <strong>Django</strong> et <strong>Flask</strong>.</p>
+                </div>
+                
+                <div class="card">
+                    <h4><i class="fas fa-robot" style="color:#a855f7"></i> Intelligence Artificielle</h4>
+                    <p>Développement de réseaux de neurones complexes et de modèles prédictifs avec <strong>TensorFlow</strong> et <strong>PyTorch</strong>.</p>
+                </div>
+                
+                <div class="card">
+                    <h4><i class="fas fa-chart-bar" style="color:#10b981"></i> Data Science & Big Data</h4>
+                    <p>Nettoyage, analyse statistique et data-visualisation avancée grâce aux librairies <strong>Pandas</strong> et <strong>NumPy</strong>.</p>
+                </div>
+                
+                <div class="card">
+                    <h4><i class="fas fa-gamepad" style="color:#f59e0b"></i> Création de Jeux Video</h4>
+                    <p>Prototypage rapide de jeux 2D et d'interfaces multimédias interactives avec le framework <strong>Pygame</strong>.</p>
+                </div>
+                
+                <div class="card">
+                    <h4><i class="fas fa-cogs" style="color:#64748b"></i> Automatisation & Scripting</h4>
+                    <p>Élimination des tâches bureautiques chronophages, web scraping et gestion automatique des infrastructures système.</p>
+                </div>
+                
+                <div class="card">
+                    <h4><i class="fas fa-user-secret" style="color:#dc2626"></i> Cybersécurité</h4>
+                    <p>Création d'outils d'analyse réseau personnalisés, scripts de tests d'intrusion et audits automatisés de vulnérabilités.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-section">
+            <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+            <h2>🎥 Tutoriel Vidéo Recommandé</h2>
+            <p>
+                Apprenez les bases de Python étape par étape avec cette formation vidéo gratuite conçue par <strong>CodeAvecJonathan</strong>. Idéal pour passer sereinement de la théorie à la pratique.
+            </p>
+            <a href="https://youtu.be/oUJolR5bX6g?si=iI0jGBmveQCwjg_" target="_blank" class="youtube-link">
+                <i class="fas fa-play"></i> Suivre la Formation sur YouTube
+            </a>
+        </div>
+            
+        <div class="section">
+            <h2>💡 Conseils majeurs pour réussir</h2>
+            <div class="grid">
+                <div class="card">
+                    <h4>1️⃣ Pratiquez au quotidien</h4>
+                    <p>Mieux vaut coder 20 minutes chaque jour plutôt que 4 heures d'affilée le week-end. La régularité forge les automatismes.</p>
+                </div>
+                <div class="card">
+                    <h4>2️⃣ Écrivez avant de copier</h4>
+                    <p>Forcez-vous à taper votre logique ligne par ligne. Le copier-coller passif bloque l'assimilation des concepts de syntaxe.</p>
+                </div>
+                <div class="card">
+                    <h4>3️⃣ Apprivoisez le Débogueur</h4>
+                    <p>Les erreurs font partie du métier. Apprendre à lire la console et à poser des points d'arrêt accélère votre progression.</p>
+                </div>
+                <div class="card">
+                    <h4>4️⃣ Réalisez de petits projets</h4>
+                    <p>Dès que vous comprenez les boucles et fonctions, créez un mini-jeu de devinettes ou un outil utile. Rien ne vaut le terrain !</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>🐍 Guide optimisé pour l'apprentissage de la programmation | Source pédagogique : CodeAvecJonathan</p>
+        <p style="margin-top: 8px;">Support visuel externe : <a href="https://youtu.be/oUJolR5bX6g?si=iI0jGBmveQCwjg_m" target="_blank">Visionner le cours sur YouTube</a></p>
+    </footer>
+
+</body>
+</html>
